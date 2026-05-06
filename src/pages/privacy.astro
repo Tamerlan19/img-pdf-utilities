@@ -1,0 +1,26 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+---
+
+<PageLayout
+  title="Privacy Policy"
+  description="How Image Tools + Utilities handles files, local storage and browser-only processing."
+  path="/privacy"
+  eyebrow="Privacy"
+>
+  <h2>File processing</h2>
+  <p>
+    We do not upload, store, view or share your images. Image processing happens locally in your browser.
+  </p>
+  <p>
+    The image tools use browser features such as File API, Canvas API and Blob URLs. Your selected files remain on your device unless you choose to download or share a result yourself.
+  </p>
+  <h2>Local storage</h2>
+  <p>
+    The site may use localStorage to remember your theme preference. This is a technical preference and is not used to identify you.
+  </p>
+  <h2>Third parties</h2>
+  <p>
+    The site does not send your files to third-party processing APIs. The YouTube thumbnail tool generates public image URLs from YouTube video IDs and does not host those thumbnails.
+  </p>
+</PageLayout>

@@ -1,0 +1,30 @@
+---
+import ImageConverter from '@components/tools/ImageConverter.tsx';
+import ToolLayout from '@layouts/ToolLayout.astro';
+
+const faq = [
+  {
+    question: 'Можно конвертировать PNG в WebP?',
+    answer: 'Да. Можно конвертировать PNG, JPG и другие поддерживаемые форматы в WebP, если браузер поддерживает экспорт WebP.',
+  },
+  {
+    question: 'Поддерживается ли AVIF?',
+    answer: 'Поддержка AVIF зависит от браузера. Если экспорт AVIF недоступен, выберите WebP или JPG.',
+  },
+  {
+    question: 'Изображения загружаются на сервер?',
+    answer: 'Нет. Конвертация происходит локально в браузере.',
+  },
+];
+---
+
+<ToolLayout
+  title="Конвертер форматов изображений"
+  description="Конвертируйте изображения между JPG, PNG, WebP и AVIF, если формат поддерживает браузер. Предпросмотр и скачивание работают без серверной обработки."
+  path="/ru/tools/convert"
+  locale="ru"
+  faq={faq}
+  privacyNote="Изображение конвертируется локально в вашем браузере и не загружается на сервер."
+>
+  <ImageConverter client:load locale="ru" />
+</ToolLayout>

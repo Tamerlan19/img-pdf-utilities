@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.com/</loc></url>
+  <url><loc>https://example.com/tools</loc></url>
+  <url><loc>https://example.com/tools/compress</loc></url>
+  <url><loc>https://example.com/tools/resize</loc></url>
+  <url><loc>https://example.com/tools/convert</loc></url>
+  <url><loc>https://example.com/tools/json-formatter</loc></url>
+  <url><loc>https://example.com/tools/youtube-thumbnail</loc></url>
+  <url><loc>https://example.com/about</loc></url>
+  <url><loc>https://example.com/privacy</loc></url>
+  <url><loc>https://example.com/terms</loc></url>
+  <url><loc>https://example.com/contact</loc></url>
+  <url><loc>https://example.com/ru</loc></url>
+  <url><loc>https://example.com/ru/tools</loc></url>
+  <url><loc>https://example.com/ru/tools/compress</loc></url>
+  <url><loc>https://example.com/ru/tools/resize</loc></url>
+  <url><loc>https://example.com/ru/tools/convert</loc></url>
+  <url><loc>https://example.com/ru/tools/json-formatter</loc></url>
+  <url><loc>https://example.com/ru/tools/youtube-thumbnail</loc></url>
+  <url><loc>https://example.com/ru/about</loc></url>
+  <url><loc>https://example.com/ru/privacy</loc></url>
+  <url><loc>https://example.com/ru/terms</loc></url>
+  <url><loc>https://example.com/ru/contact</loc></url>
+</urlset>

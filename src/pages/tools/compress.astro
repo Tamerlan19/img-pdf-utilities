@@ -1,0 +1,29 @@
+---
+import ImageCompressor from '@components/tools/ImageCompressor.tsx';
+import ToolLayout from '@layouts/ToolLayout.astro';
+
+const faq = [
+  {
+    question: 'Are my images uploaded to a server?',
+    answer: 'No. All image processing happens locally in your browser.',
+  },
+  {
+    question: 'Which formats are supported?',
+    answer: 'JPG, PNG, WebP and AVIF are supported depending on your browser input and export capabilities.',
+  },
+  {
+    question: 'Can I use this tool on mobile?',
+    answer: 'Yes. The interface is optimized for mobile browsers with regular file input as well as drag and drop.',
+  },
+];
+---
+
+<ToolLayout
+  title="Image Compressor & Optimizer"
+  description="Compress JPG, PNG, WebP and AVIF images directly in your browser. Adjust quality, dimensions and output format without uploading files."
+  path="/tools/compress"
+  faq={faq}
+  privacyNote="Your image is processed locally in your browser and is never uploaded to our servers."
+>
+  <ImageCompressor client:load locale="en" />
+</ToolLayout>

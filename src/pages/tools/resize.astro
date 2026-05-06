@@ -1,0 +1,29 @@
+---
+import ImageResizer from '@components/tools/ImageResizer.tsx';
+import ToolLayout from '@layouts/ToolLayout.astro';
+
+const faq = [
+  {
+    question: 'Does the image leave my device?',
+    answer: 'No. Resizing happens directly in your browser.',
+  },
+  {
+    question: 'Can I keep the original aspect ratio?',
+    answer: 'Yes. Enable the aspect ratio lock and width or height changes will update the other dimension.',
+  },
+  {
+    question: 'Can I resize images for social media?',
+    answer: 'Yes. Presets are included for Instagram, YouTube, Telegram, avatars and website sizes.',
+  },
+];
+---
+
+<ToolLayout
+  title="Image Resizer"
+  description="Resize images by pixels, percentages or common social media presets. Preview and download the result locally."
+  path="/tools/resize"
+  faq={faq}
+  privacyNote="Your image is resized locally in your browser and is never uploaded to our servers."
+>
+  <ImageResizer client:load locale="en" />
+</ToolLayout>

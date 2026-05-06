@@ -1,0 +1,14 @@
+---
+type Props = {
+  href?: string;
+  variant?: 'primary' | 'secondary';
+};
+
+const { href, variant = 'primary' } = Astro.props;
+const classes = variant === 'primary'
+  ? 'inline-flex items-center justify-center rounded-full bg-ink px-5 py-3 text-sm font-bold text-paper transition hover:-translate-y-0.5 hover:bg-clay dark:bg-stone-100 dark:text-night dark:hover:bg-clay dark:hover:text-white'
+  : 'inline-flex items-center justify-center rounded-full border border-ink/12 bg-white/40 px-5 py-3 text-sm font-bold text-ink transition hover:-translate-y-0.5 hover:border-clay dark:border-stone-100/12 dark:bg-white/5 dark:text-stone-100';
+---
+
+{href ? <a href={href} class={classes}><slot /></a> : <button class={classes}><slot /></button>}
+

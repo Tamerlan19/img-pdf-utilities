@@ -1,0 +1,29 @@
+---
+import ImageConverter from '@components/tools/ImageConverter.tsx';
+import ToolLayout from '@layouts/ToolLayout.astro';
+
+const faq = [
+  {
+    question: 'Can I convert PNG to WebP?',
+    answer: 'Yes. You can convert PNG, JPG and other supported formats to WebP if your browser supports WebP export.',
+  },
+  {
+    question: 'Is AVIF supported?',
+    answer: 'AVIF support depends on your browser. If AVIF export is unavailable, choose WebP or JPG.',
+  },
+  {
+    question: 'Are images uploaded?',
+    answer: 'No. Conversion happens locally in your browser.',
+  },
+];
+---
+
+<ToolLayout
+  title="Image Format Converter"
+  description="Convert images between JPG, PNG, WebP and AVIF where supported by your browser. Preview and download without server uploads."
+  path="/tools/convert"
+  faq={faq}
+  privacyNote="Your image is converted locally in your browser and is never uploaded to our servers."
+>
+  <ImageConverter client:load locale="en" />
+</ToolLayout>

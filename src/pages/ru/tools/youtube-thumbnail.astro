@@ -1,0 +1,31 @@
+---
+import YoutubeThumbnailDownloader from '@components/tools/YoutubeThumbnailDownloader.tsx';
+import ToolLayout from '@layouts/ToolLayout.astro';
+
+const faq = [
+  {
+    question: 'Можно скачать превью из YouTube Shorts?',
+    answer: 'Да. Вставьте ссылку на Shorts, и инструмент определит идентификатор видео.',
+  },
+  {
+    question: 'Вы храните YouTube превью?',
+    answer: 'Нет. Инструмент только формирует публичные ссылки на превью YouTube.',
+  },
+  {
+    question: 'Можно использовать скачанные превью коммерчески?',
+    answer: 'Вы сами отвечаете за проверку прав на использование таких изображений.',
+  },
+];
+---
+
+<ToolLayout
+  title="Превью YouTube"
+  description="Получайте публичные ссылки на превью YouTube из обычных ссылок, youtu.be, Shorts, embed или идентификатора видео."
+  path="/ru/tools/youtube-thumbnail"
+  locale="ru"
+  badge="Инструмент для YouTube"
+  faq={faq}
+  privacyNote="Инструмент формирует публичные ссылки на превью YouTube. Он не хранит и не обрабатывает эти изображения на сервере."
+>
+  <YoutubeThumbnailDownloader client:load locale="ru" />
+</ToolLayout>

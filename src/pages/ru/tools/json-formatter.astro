@@ -1,0 +1,30 @@
+---
+import JsonFormatter from '@components/tools/JsonFormatter.tsx';
+import ToolLayout from '@layouts/ToolLayout.astro';
+
+const faq = [
+  {
+    question: 'JSON отправляется на сервер?',
+    answer: 'Нет. JSON обрабатывается локально в вашем браузере.',
+  },
+  {
+    question: 'Можно сжать JSON в одну строку?',
+    answer: 'Да. Инструмент умеет форматировать, проверять и сжимать JSON в одну строку.',
+  },
+  {
+    question: 'Можно загрузить JSON файл?',
+    answer: 'Да. Можно загрузить .json файл и обработать его локально.',
+  },
+];
+---
+
+<ToolLayout
+  title="Форматирование и проверка JSON"
+  description="Форматируйте, проверяйте, сжимайте, копируйте и скачивайте JSON прямо в браузере."
+  path="/ru/tools/json-formatter"
+  locale="ru"
+  faq={faq}
+  privacyNote="Ваш JSON обрабатывается локально в браузере и не отправляется на сервер."
+>
+  <JsonFormatter client:load locale="ru" />
+</ToolLayout>

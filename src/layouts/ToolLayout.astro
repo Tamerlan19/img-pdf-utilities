@@ -1,0 +1,50 @@
+---
+import FAQBlock from '@components/common/FAQBlock.astro';
+import BaseLayout from './BaseLayout.astro';
+import { getCommonText, getLocaleFromPath, type Locale } from '../i18n';
+
+type FaqItem = {
+  question: string;
+  answer: string;
+};
+
+type Props = {
+  title: string;
+  description: string;
+  path: string;
+  badge?: string;
+  faq?: FaqItem[];
+  privacyNote?: string;
+  locale?: Locale;
+};
+
+const { title, description, path, locale = getLocaleFromPath(path), faq = [], privacyNote } = Astro.props;
+const text = getCommonText(locale);
+const badge = Astro.props.badge ?? (locale === 'ru' ? 'Работает в браузере' : 'Private browser tool');
+---
+
+<BaseLayout title={title} description={description} path={path} locale={locale}>
+  <section class="mx-auto w-full max-w-7xl px-4 pb-16 pt-10 sm:px-6 lg:px-8 lg:pb-24 lg:pt-16">
+    <div class="mb-8 grid gap-6 lg:grid-cols-[1fr_0.75fr] lg:items-end">
+      <div>
+        <p class="mb-4 inline-flex rounded-full bg-clay/12 px-4 py-2 text-sm font-bold text-clay dark:bg-clay/20">
+          {badge}
+        </p>
+        <h1 class="max-w-4xl font-display text-4xl font-bold leading-tight tracking-[-0.04em] sm:text-5xl lg:text-6xl">
+          {title}
+        </h1>
+        <p class="mt-5 max-w-3xl text-lg leading-8 text-ink/72 dark:text-stone-200/74">
+          {description}
+        </p>
+      </div>
+      {privacyNote && (
+        <aside class="surface rounded-3xl p-5 text-sm leading-6 text-ink/70 dark:text-stone-200/74">
+          <strong class="block text-ink dark:text-stone-50">{text.privacyNoteTitle}</strong>
+          {privacyNote}
+        </aside>
+      )}
+    </div>
+    <slot />
+    {faq.length > 0 && <FAQBlock items={faq} locale={locale} />}
+  </section>
+</BaseLayout>

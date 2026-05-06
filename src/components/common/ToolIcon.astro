@@ -1,0 +1,21 @@
+---
+type Props = {
+  icon: string;
+};
+
+const { icon } = Astro.props;
+const pathByIcon: Record<string, string> = {
+  compress: 'M5 5h14v4H5V5Zm2 6h10v3H7v-3Zm3 5h4v3h-4v-3Z',
+  resize: 'M4 9V4h5v2H7.4l3.3 3.3-1.4 1.4L6 7.4V9H4Zm11-5h5v5h-2V7.4l-3.3 3.3-1.4-1.4L16.6 6H15V4ZM9 20H4v-5h2v1.6l3.3-3.3 1.4 1.4L7.4 18H9v2Zm11-5v5h-5v-2h1.6l-3.3-3.3 1.4-1.4 3.3 3.3V15h2Z',
+  convert: 'M7 7h9.2l-2.6-2.6L15 3l5 5-5 5-1.4-1.4L16.2 9H7V7Zm10 10H7.8l2.6 2.6L9 21l-5-5 5-5 1.4 1.4L7.8 15H17v2Z',
+  json: 'M8.6 6.2 5 12l3.6 5.8-1.7 1.1L2.6 12l4.3-6.9 1.7 1.1Zm6.8 0 1.7-1.1 4.3 6.9-4.3 6.9-1.7-1.1L19 12l-3.6-5.8ZM14 4l-2 16h-2l2-16h2Z',
+  youtube: 'M10 15.5v-7l6 3.5-6 3.5ZM21.5 7.2a3 3 0 0 0-2.1-2.1C17.6 4.6 12 4.6 12 4.6s-5.6 0-7.4.5a3 3 0 0 0-2.1 2.1A31 31 0 0 0 2 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.8.5 7.4.5 7.4.5s5.6 0 7.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22 12a31 31 0 0 0-.5-4.8Z',
+};
+---
+
+<span class="inline-grid size-12 place-items-center rounded-2xl bg-moss/12 text-moss dark:bg-moss/30 dark:text-stone-100" aria-hidden="true">
+  <svg class="size-6" viewBox="0 0 24 24" fill="currentColor">
+    <path d={pathByIcon[icon] ?? pathByIcon.compress} />
+  </svg>
+</span>
+

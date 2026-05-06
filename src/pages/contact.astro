@@ -1,0 +1,19 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import { siteConfig } from '@data/site';
+---
+
+<PageLayout
+  title="Contact"
+  description="Contact Image Tools + Utilities for questions, suggestions or support."
+  path="/contact"
+  eyebrow="Contact"
+>
+  <h2>Get in touch</h2>
+  <p>
+    For questions, suggestions or support, contact us at:
+  </p>
+  <p>
+    <a class="font-bold text-clay hover:underline" href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>
+  </p>
+</PageLayout>

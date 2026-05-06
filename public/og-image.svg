@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#f8f4eb"/>
+      <stop offset="1" stop-color="#eadfca"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="90" r="210" fill="#526b54" opacity=".16"/>
+  <circle cx="120" cy="540" r="230" fill="#b85f42" opacity=".16"/>
+  <rect x="110" y="105" width="980" height="420" rx="44" fill="#fffaf0" stroke="#17211d" stroke-opacity=".12"/>
+  <text x="160" y="245" font-family="Arial, sans-serif" font-size="68" font-weight="800" fill="#17211d">Image Tools + Utilities</text>
+  <text x="160" y="330" font-family="Arial, sans-serif" font-size="34" font-weight="500" fill="#526b54">Fast, private browser-based tools.</text>
+  <text x="160" y="410" font-family="Arial, sans-serif" font-size="26" fill="#17211d" opacity=".72">Compress, resize, convert and format without uploads.</text>
+</svg>

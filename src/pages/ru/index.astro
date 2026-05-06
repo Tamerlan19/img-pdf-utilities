@@ -1,0 +1,102 @@
+---
+import Button from '@components/common/Button.astro';
+import ToolCard from '@components/common/ToolCard.astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getTools } from '@data/tools';
+
+const locale = 'ru';
+const popularTools = getTools(locale);
+---
+
+<BaseLayout
+  title="Быстрые онлайн-инструменты для изображений"
+  description="Сжимайте, изменяйте размер и конвертируйте изображения прямо в браузере. Используйте практичные инструменты без загрузки файлов на сервер."
+  path="/ru"
+  locale={locale}
+>
+  <section class="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:py-20">
+    <div class="self-center">
+      <p class="mb-5 inline-flex rounded-full bg-clay/12 px-4 py-2 text-sm font-bold text-clay dark:bg-clay/20">
+        Файлы остаются у вас
+      </p>
+      <h1 class="font-display text-5xl font-bold leading-[0.95] tracking-[-0.05em] sm:text-6xl lg:text-7xl">
+        Быстрые онлайн-инструменты для изображений и повседневных задач.
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg leading-8 text-ink/72 dark:text-stone-200/74">
+        Сжимайте, изменяйте размер и конвертируйте изображения прямо в браузере. Форматируйте JSON и решайте простые задачи без отправки файлов на сервер.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <Button href="/ru/tools/compress">Сжать изображение</Button>
+        <Button href="/ru/tools" variant="secondary">Все инструменты</Button>
+      </div>
+    </div>
+
+    <div class="surface relative min-h-[28rem] overflow-hidden rounded-[2.4rem] p-6">
+      <div class="absolute right-8 top-8 size-28 rounded-full bg-clay/20 blur-2xl"></div>
+      <div class="absolute bottom-8 left-8 size-36 rounded-full bg-moss/20 blur-2xl"></div>
+      <div class="relative grid gap-4">
+        <div class="rounded-[1.7rem] border border-ink/10 bg-white/65 p-5 dark:border-stone-100/10 dark:bg-white/8">
+          <p class="text-sm font-bold uppercase tracking-[0.22em] text-moss dark:text-stone-300">Обработка в браузере</p>
+          <div class="mt-5 h-3 rounded-full bg-ink/8 dark:bg-white/10">
+            <div class="h-3 w-3/4 rounded-full bg-clay"></div>
+          </div>
+          <p class="mt-4 text-sm text-ink/65 dark:text-stone-200/70">Без загрузки файлов. Без аккаунтов. Без серверного хранения.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded-[1.7rem] bg-ink p-5 text-paper dark:bg-stone-100 dark:text-night">
+            <p class="text-3xl font-black">JPG</p>
+            <p class="mt-2 text-sm opacity-75">Сжатие</p>
+          </div>
+          <div class="rounded-[1.7rem] bg-moss p-5 text-white">
+            <p class="text-3xl font-black">WebP</p>
+            <p class="mt-2 text-sm opacity-80">Конвертация</p>
+          </div>
+        </div>
+        <div class="rounded-[1.7rem] border border-ink/10 bg-white/65 p-5 dark:border-stone-100/10 dark:bg-white/8">
+          <p class="font-mono text-sm text-ink/70 dark:text-stone-200/75">{`{"valid": true, "private": true}`}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="mb-7 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-[0.24em] text-clay">Популярные инструменты</p>
+        <h2 class="mt-3 font-display text-4xl font-bold tracking-[-0.04em]">Начните с практичной задачи.</h2>
+      </div>
+      <a class="text-sm font-bold text-clay hover:underline" href="/ru/tools">Все инструменты</a>
+    </div>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {popularTools.map((tool) => <ToolCard tool={tool} locale={locale} />)}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+      {[
+        ['Файлы остаются у вас', 'Изображения обрабатываются локально в браузере и не отправляются на сервер.'],
+        ['Быстро и легко', 'Статические страницы загружаются быстро, а интерактивный код подключается только там, где нужен.'],
+        ['Без установки', 'Используйте инструменты в современном браузере без регистрации и приложений.'],
+        ['Удобно на телефоне', 'Кнопки, предпросмотр и скачивание адаптированы для телефонов, планшетов и компьютеров.'],
+      ].map(([title, text]) => (
+        <article class="surface rounded-[1.6rem] p-5">
+          <h3 class="text-lg font-bold">{title}</h3>
+          <p class="mt-3 text-sm leading-6 text-ink/68 dark:text-stone-200/68">{text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 lg:px-8">
+    <div class="surface rounded-[2rem] p-7 sm:p-10 lg:p-12">
+      <p class="text-sm font-bold uppercase tracking-[0.24em] text-clay">Обработка на устройстве</p>
+      <h2 class="mt-4 max-w-3xl font-display text-4xl font-bold tracking-[-0.04em]">
+        Изображения обрабатываются локально, а не загружаются на сервер.
+      </h2>
+      <p class="mt-5 max-w-3xl text-lg leading-8 text-ink/72 dark:text-stone-200/74">
+        Инструменты используют возможности браузера для работы с файлами и изображениями. Это значит, что сайт не загружает, не хранит, не просматривает и не передает ваши файлы.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

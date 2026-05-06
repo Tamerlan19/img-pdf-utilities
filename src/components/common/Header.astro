@@ -1,0 +1,61 @@
+---
+import ThemeToggle from './ThemeToggle.tsx';
+import { siteConfig } from '@data/site';
+import { getCommonText, getLocaleFromPath, languageLabels, switchLocalePath, withLocale, type Locale } from '../../i18n';
+
+const locale = getLocaleFromPath(Astro.url.pathname);
+const text = getCommonText(locale);
+const otherLocale: Locale = locale === 'en' ? 'ru' : 'en';
+const navLinks = [
+  { href: withLocale('/tools', locale), label: text.nav.tools },
+  { href: withLocale('/about', locale), label: text.nav.about },
+  { href: withLocale('/privacy', locale), label: text.nav.privacy },
+  { href: withLocale('/contact', locale), label: text.nav.contact },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-ink/10 bg-paper/78 backdrop-blur-xl dark:border-stone-100/10 dark:bg-night/78">
+  <a class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-clay focus:px-4 focus:py-2 focus:text-white" href="#main-content">
+    {text.nav.skip}
+  </a>
+  <div class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <a href={withLocale('/', locale)} class="group inline-flex items-center gap-3 font-bold">
+      <span class="grid size-11 place-items-center rounded-2xl bg-ink text-paper shadow-card transition group-hover:-rotate-3 dark:bg-stone-100 dark:text-night">
+        <svg class="size-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 17 9 11l4 4 3-4 4 6H4Z" fill="currentColor" />
+          <circle cx="17" cy="7" r="2.3" fill="#b85f42" />
+        </svg>
+      </span>
+      <span class="hidden text-base sm:inline">{siteConfig.shortName}</span>
+    </a>
+    <nav aria-label="Main navigation" class="hidden items-center gap-1 rounded-full border border-ink/10 bg-white/40 p-1 text-sm font-semibold dark:border-stone-100/10 dark:bg-white/5 md:flex">
+      {navLinks.map((link) => (
+        <a class="rounded-full px-4 py-2 text-ink/70 transition hover:bg-ink hover:text-paper dark:text-stone-200/76 dark:hover:bg-stone-100 dark:hover:text-night" href={link.href}>
+          {link.label}
+        </a>
+      ))}
+    </nav>
+    <div class="flex items-center gap-2">
+      <a class="hidden rounded-full bg-ink px-5 py-3 text-sm font-bold text-paper transition hover:-translate-y-0.5 hover:bg-clay dark:bg-stone-100 dark:text-night dark:hover:bg-clay dark:hover:text-white sm:inline-flex" href={withLocale('/tools/compress', locale)}>
+        {text.nav.compressCta}
+      </a>
+      <a
+        class="inline-flex min-h-11 items-center justify-center rounded-full border border-ink/12 bg-white/50 px-3 text-xs font-black uppercase tracking-wide text-ink transition hover:-translate-y-0.5 hover:border-clay dark:border-stone-100/12 dark:bg-white/5 dark:text-stone-100"
+        href={switchLocalePath(Astro.url.pathname, otherLocale)}
+        aria-label={`${text.nav.language}: ${languageLabels[otherLocale]}`}
+      >
+        {otherLocale}
+      </a>
+      <ThemeToggle client:load />
+    </div>
+  </div>
+  <nav aria-label="Mobile navigation" class="border-t border-ink/10 px-4 py-3 dark:border-stone-100/10 md:hidden">
+    <div class="mx-auto flex max-w-7xl gap-2 overflow-x-auto text-sm font-bold">
+      {navLinks.map((link) => (
+        <a class="whitespace-nowrap rounded-full border border-ink/10 bg-white/45 px-4 py-2 text-ink/72 dark:border-stone-100/10 dark:bg-white/5 dark:text-stone-200/78" href={link.href}>
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </nav>
+</header>

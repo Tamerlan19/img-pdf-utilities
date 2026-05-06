@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --focus-ring: 0 0 0 4px rgba(184, 95, 66, 0.22);
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: #f8f4eb;
+  color: #17211d;
+  font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+.dark body {
+  background: #111714;
+  color: #eef1e8;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+::selection {
+  background: rgba(184, 95, 66, 0.28);
+}
+
+.surface {
+  background: rgba(255, 251, 243, 0.78);
+  border: 1px solid rgba(23, 33, 29, 0.1);
+  box-shadow: 0 20px 80px rgba(23, 33, 29, 0.09);
+  backdrop-filter: blur(20px);
+}
+
+.dark .surface {
+  background: rgba(23, 31, 27, 0.78);
+  border-color: rgba(238, 241, 232, 0.1);
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.28);
+}
+
+.field {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid rgba(23, 33, 29, 0.14);
+  background: rgba(255, 251, 243, 0.88);
+  color: #17211d;
+  padding: 0.8rem 0.95rem;
+}
+
+.dark .field {
+  border-color: rgba(238, 241, 232, 0.14);
+  background: rgba(17, 23, 20, 0.72);
+  color: #eef1e8;
+}
+
+.tool-shell {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .tool-shell {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 0.75fr);
+    align-items: start;
+  }
+}
+
+.prose-utility h2 {
+  margin-top: 2rem;
+  font-family: 'Fraunces', ui-serif, serif;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.1;
+}
+
+.prose-utility p,
+.prose-utility li {
+  color: rgba(23, 33, 29, 0.76);
+  line-height: 1.75;
+}
+
+.dark .prose-utility p,
+.dark .prose-utility li {
+  color: rgba(238, 241, 232, 0.74);
+}
+

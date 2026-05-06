@@ -1,0 +1,30 @@
+---
+import ImageCompressor from '@components/tools/ImageCompressor.tsx';
+import ToolLayout from '@layouts/ToolLayout.astro';
+
+const faq = [
+  {
+    question: 'Изображения загружаются на сервер?',
+    answer: 'Нет. Вся обработка изображений происходит локально в вашем браузере.',
+  },
+  {
+    question: 'Какие форматы поддерживаются?',
+    answer: 'JPG, PNG, WebP и AVIF поддерживаются в зависимости от возможностей вашего браузера.',
+  },
+  {
+    question: 'Можно пользоваться с телефона?',
+    answer: 'Да. Интерфейс адаптирован для мобильных браузеров и поддерживает обычную загрузку файла.',
+  },
+];
+---
+
+<ToolLayout
+  title="Сжатие и оптимизация изображений"
+  description="Сжимайте JPG, PNG, WebP и AVIF прямо в браузере. Настраивайте качество, размер и формат результата без загрузки файлов на сервер."
+  path="/ru/tools/compress"
+  locale="ru"
+  faq={faq}
+  privacyNote="Изображение обрабатывается локально в вашем браузере и не загружается на сервер."
+>
+  <ImageCompressor client:load locale="ru" />
+</ToolLayout>

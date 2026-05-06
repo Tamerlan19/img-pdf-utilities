@@ -1,0 +1,29 @@
+---
+import JsonFormatter from '@components/tools/JsonFormatter.tsx';
+import ToolLayout from '@layouts/ToolLayout.astro';
+
+const faq = [
+  {
+    question: 'Is my JSON sent to a server?',
+    answer: 'No. JSON is processed locally in your browser.',
+  },
+  {
+    question: 'Can I minify JSON?',
+    answer: 'Yes. You can format, validate and minify JSON.',
+  },
+  {
+    question: 'Can I upload a JSON file?',
+    answer: 'Yes. You can upload a .json file and process it locally.',
+  },
+];
+---
+
+<ToolLayout
+  title="JSON Formatter, Validator & Minifier"
+  description="Format, validate, minify, copy and download JSON directly in your browser."
+  path="/tools/json-formatter"
+  faq={faq}
+  privacyNote="Your JSON is processed locally in your browser and is not sent to a server."
+>
+  <JsonFormatter client:load locale="en" />
+</ToolLayout>

@@ -1,0 +1,30 @@
+---
+import ImageResizer from '@components/tools/ImageResizer.tsx';
+import ToolLayout from '@layouts/ToolLayout.astro';
+
+const faq = [
+  {
+    question: 'Изображение покидает мое устройство?',
+    answer: 'Нет. Изменение размера происходит прямо в браузере.',
+  },
+  {
+    question: 'Можно сохранить исходные пропорции?',
+    answer: 'Да. Включите сохранение пропорций, и ширина или высота будут пересчитываться автоматически.',
+  },
+  {
+    question: 'Есть готовые размеры для соцсетей?',
+    answer: 'Да. Есть готовые размеры для Instagram, YouTube, Telegram, аватаров и сайтов.',
+  },
+];
+---
+
+<ToolLayout
+  title="Изменение размера изображений"
+  description="Меняйте размер изображений в пикселях, процентах или через готовые размеры для соцсетей. Предпросмотр и скачивание работают локально."
+  path="/ru/tools/resize"
+  locale="ru"
+  faq={faq}
+  privacyNote="Изображение изменяется локально в вашем браузере и не загружается на сервер."
+>
+  <ImageResizer client:load locale="ru" />
+</ToolLayout>

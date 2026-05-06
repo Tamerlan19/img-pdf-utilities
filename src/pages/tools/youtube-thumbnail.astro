@@ -1,0 +1,30 @@
+---
+import YoutubeThumbnailDownloader from '@components/tools/YoutubeThumbnailDownloader.tsx';
+import ToolLayout from '@layouts/ToolLayout.astro';
+
+const faq = [
+  {
+    question: 'Can I download thumbnails from YouTube Shorts?',
+    answer: 'Yes. Paste a Shorts URL and the tool extracts the video ID.',
+  },
+  {
+    question: 'Do you host the thumbnails?',
+    answer: 'No. The tool generates public YouTube thumbnail URLs.',
+  },
+  {
+    question: 'Can I use downloaded thumbnails commercially?',
+    answer: 'You are responsible for making sure you have the right to use them.',
+  },
+];
+---
+
+<ToolLayout
+  title="YouTube Thumbnail Downloader"
+  description="Extract public YouTube thumbnail URLs from watch, youtu.be, Shorts, embed links or a raw video ID."
+  path="/tools/youtube-thumbnail"
+  badge="YouTube utility"
+  faq={faq}
+  privacyNote="This tool generates public YouTube thumbnail URLs. It does not host or process YouTube thumbnails on a server."
+>
+  <YoutubeThumbnailDownloader client:load locale="en" />
+</ToolLayout>

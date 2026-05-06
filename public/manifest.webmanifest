@@ -1,0 +1,17 @@
+{
+  "name": "Image Tools + Utilities",
+  "short_name": "Image Tools",
+  "description": "Fast, private browser-based tools for images and everyday tasks.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f4eb",
+  "theme_color": "#526b54",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "64x64",
+      "type": "image/svg+xml"
+    }
+  ]
+}
+

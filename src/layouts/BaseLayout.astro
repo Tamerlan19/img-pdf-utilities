@@ -1,0 +1,70 @@
+---
+import Footer from '@components/common/Footer.astro';
+import Header from '@components/common/Header.astro';
+import SEO from '@components/seo/SEO.astro';
+import { siteConfig, siteDescriptions } from '@data/site';
+import { getLocaleFromPath, type Locale } from '../i18n';
+import '@styles/global.css';
+
+type Props = {
+  title: string;
+  description: string;
+  path?: string;
+  locale?: Locale;
+};
+
+const { title, description, path = Astro.url.pathname, locale = getLocaleFromPath(path) } = Astro.props;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <SEO title={title} description={description} path={path} locale={locale} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#526b54" />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        let stored = null;
+        let prefersDark = false;
+
+        try {
+          stored = localStorage.getItem('theme');
+        } catch {
+          stored = null;
+        }
+
+        try {
+          prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        } catch {
+          prefersDark = false;
+        }
+
+        const theme = stored || 'system';
+        root.classList.toggle('dark', theme === 'dark' || (theme === 'system' && prefersDark));
+        root.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body class="bg-grain-light text-ink antialiased dark:bg-grain-dark dark:text-stone-100">
+    <div class="min-h-screen overflow-hidden">
+      <Header />
+      <main id="main-content">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: siteConfig.name,
+      url: siteConfig.url,
+      description: siteDescriptions[locale],
+      inLanguage: locale,
+    })} />
+  </body>
+</html>
